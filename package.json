@@ -1,0 +1,39 @@
+{
+  "name": "ai-video-editor",
+  "version": "1.0.0",
+  "description": "AI智能视频剪辑工具 - 自然语言驱动的视频编辑器",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder",
+    "python:install": "pip install -r python/requirements.txt",
+    "python:start": "python python/server.py"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "lucide-react": "^0.294.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "vite": "^5.0.8",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.ai-video-editor.app",
+    "productName": "AI视频剪辑",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "python/**/*"
+    ]
+  }
+}
